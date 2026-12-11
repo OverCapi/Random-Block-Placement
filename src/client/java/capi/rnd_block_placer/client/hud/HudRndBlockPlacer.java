@@ -23,7 +23,7 @@ public class HudRndBlockPlacer {
     public static void init() {
         HudElementRegistry.addFirst(
                 RandomBlockPlacer.id("enable"),
-                (extract, delta) -> {
+                extract -> {
                     // Only render when random placement is enabled
                     if (!BlockPlacer.INSTANCE.isEnabled()) return;
                     HudPosition position = BlockPlacerConfig.INSTANCE.getHudPosition();

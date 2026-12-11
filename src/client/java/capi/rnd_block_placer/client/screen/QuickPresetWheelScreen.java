@@ -56,13 +56,15 @@ public class QuickPresetWheelScreen extends Screen {
 
     // Light dim only, so the world stays visible behind the wheel
     @Override
-    public void extractBackground(GuiGraphicsExtractor extract, int mx, int my, float delta) {
+    public void extractBackground(GuiGraphicsExtractor extract) {
         extractTransparentBackground(extract);
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor extract, int mx, int my, float delta) {
-        super.extractRenderState(extract, mx, my, delta);
+    public void extractRenderState(GuiGraphicsExtractor extract) {
+        int mx = extract.mouseX();
+        int my = extract.mouseY();
+        super.extractRenderState(extract);
         BlockPlacerConfig config = BlockPlacerConfig.INSTANCE;
         int cx = width / 2;
         int cy = height / 2;

@@ -1,7 +1,6 @@
 package capi.rnd_block_placer.client.screen;
 
 import net.minecraft.client.gui.navigation.ScreenRectangle;
-import net.minecraft.util.Mth;
 
 import static capi.rnd_block_placer.client.screen.BlockSelectionScreenConstants.*;
 
@@ -32,14 +31,14 @@ public record SelectionLayout(
         boolean split = splitSlotByWidth >= SLOT_MIN_SIZE;
         int sidePanels = split ? 2 : 1;
         int slotByWidth = split ? splitSlotByWidth : slotSizeForWidth(availableWidth - SIDE_PANEL_MIN_WIDTH - SECTION_GAP);
-        int slotSize = Mth.clamp(Math.min(slotByWidth, slotByHeight), SLOT_MIN_SIZE, SLOT_MAX_SIZE);
+        int slotSize = Math.clamp(Math.min(slotByWidth, slotByHeight), SLOT_MIN_SIZE, SLOT_MAX_SIZE);
 
         int gridWidth = INVENTORY_COL * slotSize + (INVENTORY_COL - 1) * SLOT_GAP;
         int gridHeight = INVENTORY_ROW * slotSize + (INVENTORY_ROW - 1) * SLOT_GAP + HOTBAR_GAP;
         int inventoryWidth = gridWidth + 2 * PANEL_PADDING;
         int inventoryHeight = gridHeight + HINT_HEIGHT + 2 * PANEL_PADDING;
 
-        int sideWidth = Mth.clamp((availableWidth - inventoryWidth - sidePanels * SECTION_GAP) / sidePanels,
+        int sideWidth = Math.clamp((availableWidth - inventoryWidth - sidePanels * SECTION_GAP) / sidePanels,
                 SIDE_PANEL_MIN_WIDTH, SIDE_PANEL_MAX_WIDTH);
         int panelHeight = Math.max(inventoryHeight, Math.min(bodyHeight, PANEL_PREFERRED_HEIGHT));
 

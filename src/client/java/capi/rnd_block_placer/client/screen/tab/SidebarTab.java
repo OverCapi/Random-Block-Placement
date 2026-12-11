@@ -6,7 +6,6 @@ import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.navigation.ScreenRectangle;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.network.chat.Component;
-import net.minecraft.util.Mth;
 
 import java.util.function.Consumer;
 
@@ -51,7 +50,7 @@ public abstract class SidebarTab {
         if (!listArea.containsPoint((int) mx, (int) my) || maxScroll() == 0 || amount == 0) {
             return false;
         }
-        scrollOffset = Mth.clamp(scrollOffset - (int) Math.signum(amount), 0, maxScroll());
+        scrollOffset = Math.clamp(scrollOffset - (int) Math.signum(amount), 0, maxScroll());
         return true;
     }
 
@@ -73,7 +72,7 @@ public abstract class SidebarTab {
     }
 
     protected void clampScroll() {
-        scrollOffset = Mth.clamp(scrollOffset, 0, maxScroll());
+        scrollOffset = Math.clamp(scrollOffset, 0, maxScroll());
     }
 
     protected void resetScroll() {

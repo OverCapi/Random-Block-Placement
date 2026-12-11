@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.0+26.4
+
+### Changed
+- Ported to Minecraft 26.4 (Fabric Loader 0.20.1, Fabric API 0.169.3+26.4). Same features as 0.4.0.
+
 ## 0.4.0
 
 ### Added
