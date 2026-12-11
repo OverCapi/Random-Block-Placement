@@ -102,8 +102,8 @@ public class SelectionTab extends SidebarTab {
     @Override
     public void updateWidgets() {
         boolean editing = editingId != null;
-        weightBox.visible = editing;
-        confirmButton.visible = editing;
+        weightBox.setVisible(editing);
+        confirmButton.setVisible(editing);
         clearButton.active = !state.isEmpty();
         shareButton.active = !state.isEmpty();
     }
@@ -115,7 +115,7 @@ public class SelectionTab extends SidebarTab {
         if (weightBox != null) {
             weightBox.setValue(editingText);
             weightBox.moveCursorToEnd(false);
-            weightBox.visible = true;
+            weightBox.setVisible(true);
             focus.accept(weightBox);
         }
         int index = indexOf(id);

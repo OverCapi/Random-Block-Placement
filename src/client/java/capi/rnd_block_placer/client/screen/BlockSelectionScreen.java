@@ -194,8 +194,8 @@ public class BlockSelectionScreen extends Screen {
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor extract, int mx, int my, float delta) {
-        super.extractBackground(extract, mx, my, delta);
+    public void extractBackground(GuiGraphicsExtractor extract) {
+        super.extractBackground(extract);
         PanelStyle.drawPanel(extract, layout.inventoryPanel());
         PanelStyle.drawPanel(extract, layout.rightPanel());
         if (layout.split()) {
@@ -204,9 +204,11 @@ public class BlockSelectionScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor extract, int mx, int my, float delta) {
+    public void extractRenderState(GuiGraphicsExtractor extract) {
+        int mx = extract.mouseX();
+        int my = extract.mouseY();
         updateWidgets();
-        super.extractRenderState(extract, mx, my, delta);
+        super.extractRenderState(extract);
 
         PanelStyle.drawHeaderTitle(extract, font, layout.header(), title);
 

@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-Random Block Placement (mod id `rnd-block-placer`) is a **client-side** Fabric mod for Minecraft 26.3. When enabled, each block placement swaps in a weighted-random block from the player's inventory. It must work on vanilla servers, so all behavior is done through normal client→server actions (hotbar slot changes and inventory swap clicks). It never uses custom packets or server-side logic.
+Random Block Placement (mod id `rnd-block-placer`) is a **client-side** Fabric mod for Minecraft 26.4. When enabled, each block placement swaps in a weighted-random block from the player's inventory. It must work on vanilla servers, so all behavior is done through normal client→server actions (hotbar slot changes and inventory swap clicks). It never uses custom packets or server-side logic.
 
 Toolchain: Java 25, Fabric Loom (`net.fabricmc.fabric-loom`), Fabric API. Versions live in `gradle.properties`. There is no test source set.
 
@@ -24,7 +24,7 @@ Loom `splitEnvironmentSourceSets()` is on, so there are two source sets:
 - `src/main`: only the common `ModInitializer` (`RandomBlockPlacer`, which holds `MOD_ID` and `LOGGER`), plus `fabric.mod.json` and an empty common mixin config.
 - `src/client`: all real functionality. Client code may reference `main`, but not the reverse.
 
-Minecraft 26.x ships unobfuscated with Mojang names, so APIs are used directly (for example `MultiPlayerGameMode`, `GuiGraphicsExtractor`, `Screen.extractRenderState`). There is no mappings layer.
+Minecraft 26.x ships unobfuscated with Mojang names, so APIs are used directly (for example `MultiPlayerGameMode`, `GuiGraphicsExtractor`, `Screen.extractRenderState(GuiGraphicsExtractor)`, which reads the mouse position from `extract.mouseX()`/`mouseY()`). There is no mappings layer.
 
 ### Placement flow (the core mechanic)
 `client/mixin/MultiPlayerGameModeMixin` injects at HEAD and RETURN of `MultiPlayerGameMode.useItemOn`:
